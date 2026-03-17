@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grain & Glow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/5501/5501164.png" type="image/x-icon"/>
+
+  <style>
+
+    /*-- GLOBAL --*/
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background: #faf7f2;
+    }
+
+    h2 {
+      text-align: center;
+      color: #6b3e26;
+      margin-top: 40px;
+    }
+
+    section {
+      padding: 60px 20px;
+    }
+
+    /*-- HEADER --*/
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    header img {
+      height: 50px;
+    }
+
+    nav a {
+      margin-left: 25px;
+      margin-right: 50px;
+      text-decoration: none;
+      color: #6b3e26;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #a86f4c;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav li {
+      display: inline-block;
+      font-size: 20px;
+    }
+
+    /*-- HERO IMAGE --*/
+    .hero {
+      margin-top: 75px;
+      height: 60vh;
+      background-image: url("https://images.unsplash.com/photo-1509042239860-f550ce710b93");
+      background-size: cover;
+      background-position: center;
+      border-radius: 0 0 20px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .hero-text {
+      color: white;
+      font-size: 42px;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+
+    /*-- CARD SECTION --*/
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: -50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      width: 280px;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 70px;
+      margin-bottom: 10px;
+    }
+
+    /*-- PRODUCT SECTIONS --*/
+    main {
+      background-color: #f5e6d3;
+      background-image: url('https://i.postimg.cc/R0MR7RNw/vecteezy-coffee-beans-seamless-pattern-background-6051072.jpg');
+      background-repeat: repeat;
+      background-attachment: fixed;
+    }
+
+    .double-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin: 40px auto;
+      max-width: 1000px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    .double-section img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .double-section div {
+      width: 300px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .btn-more {
+      display: inline-block;
+      background: #6b3e26;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-more:hover {
+      background: #8a5237;
+      transform: translateY(-3px);
+    }
+
+    /*-- SUBSCRIÇÕES PREMIUM --*/
+    .sub-black {
+      background: linear-gradient(135deg, #000000, #1a0f0a);
+      color: white;
+      padding: 80px 20px;
+      border-radius: 20px;
+      margin-top: 30px;
+    }
+
+    .sub-title {
+      color: #ffffff;
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+    .plans-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .plan {
+      background: linear-gradient(145deg, #111, #1c1c1c);
+      padding: 30px;
+      width: 260px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      transition: 0.4s;
+    }
+
+    .plan:hover {
+      transform: translateY(-10px) scale(1.04);
+    }
+
+    .plan.best {
+      border: 2px solid #d7a77a;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 15px 0;
+      color: #f5d7b4;
+    }
+
+    /*-- FOOTER --*/
+    .footer {
+      background: linear-gradient(135deg, #3e1f14, #6b3e26);
+      color: #f5e6d3;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 40px;
+      border-radius: 20px 20px 0 0;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="#top"><img src="https://cdn-icons-png.flaticon.com/512/5501/5501164.png"></a>
+  <nav>
+    <ul>
+      <li><a href="#cafes">Cafés</a></li>
+      <li><a href="#chas">Chás</a></li>
+      <li><a href="#loja">Loja</a></li>
+      <li><a href="#sub">Subscrição</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO IMAGE -->  
+  <div id="top" class="hero">  
+    <div class="hero-text">Mais um ótimo dia para um café!</div>  
+  </div>  
+  
+  <!-- CARDS -->  
+  <div class="cards">  
+    <div class="card">  
+      <img src="https://cdn-icons-png.flaticon.com/512/924/924514.png">  
+      <h3>Cafés Premium</h3>  
+      <p>Descobre blends únicos e grãos torrados diariamente.</p>  
+    </div>  
+  
+    <div class="card">  
+      <img src="https://cdn-icons-png.flaticon.com/512/10684/10684524.png">  
+      <h3>Chás Especiais</h3>  
+      <p>Aromas naturais, ervas e infusões selecionadas.</p>  
+    </div>  
+  
+    <div class="card">  
+      <img src="https://cdn-icons-png.flaticon.com/512/3931/3931749.png">  
+      <h3>Bolos & Snacks</h3>  
+      <p>Feitos na loja todos os dias, frescos e deliciosos.</p>  
+    </div>  
+  </div>  
+  
+  <!-- CAFÉS -->  
+  <section id="cafes">  
+  <div style="background:white; padding:10px; border-radius:20px; border: 3px solid  
+brown;">  
+    <h2>Cafés em Grão</h2>  
+  
+    <div class="double-section">  
+      <img  
+src="https://sfbaycoffee.com/cdn/shop/articles/SFB_LFS_BeansVsGrounds_blog.jpg?v=168 
+6342662">  
+      <div>  
+        <p>Grãos de alta qualidade, torrados por nós.</p>  
+        <p>Misturas intensas, suaves e equilibradas para todos os gostos.</p>  
+      </div>  
+      <div>  
+        <p><a class="btn-more" href="#">Saber mais</a></p>  
+      </div>  
+    </div>  
+  </div>  
+  </section>  
+  
+  <!-- CHÁS -->  
+  <section id="chas">  
+  <div style="background:white; padding:10px; border-radius:20px; border: 3px solid  
+brown;">  
+    <h2>Chás & Infusões</h2>  
+  
+    <div class="double-section">  
+      <img src="https://tucsontea.com/cdn/shop/articles/SP-keto-teas.jpg?v=1706932063">  
+      <div>  
+        <p>Chás verdes, pretos, florais e infusões únicas.</p>  
+        <p>Aromas vindos de produtores locais e internacionais.</p>  
+      </div>  
+      <div>  
+        <p><a class="btn-more" href="#">Saber mais</a></p>  
+      </div>  
+    </div>  
+  </div>  
+  </section>  
+  
+  <!-- LOJA -->  
+  <section id="loja">  
+  <div style="background:white; padding:10px; border-radius:20px; border: 3px solid  
+brown;">  
+    <h2>Cafetaria</h2>  
+  
+    <div class="double-section">  
+      <img  
+src="https://content2.flowwow-images.com/data/flowers/1000x1000/91/1666297127_66156291.jpg">  
+      <div>  
+        <p>Cafés preparados, chás servidos no momento, bolos frescos, etc.</p>  
+        <p>Tudo pronto a comer ou levar para casa.</p>  
+      </div>  
+      <div>  
+        <p><a class="btn-more" href="#">Saber mais</a></p>  
+      </div>  
+    </div>  
+  </div>  
+  </section>  
+  
+  <!-- SUBSCRIÇÃO -->  
+  <section id="sub" class="sub-black">  
+    <h2 class="sub-title">Subscrições de Pequeno-Almoço</h2>  
+  
+    <div class="plans-container">  
+      <div class="plan">  
+        <h3>Mensal</h3>  
+        <p>Pequeno-almoço entregue todos os dias.</p>  
+        <p class="price">€29,99 / mês</p>  
+        <p><a class="btn-more" href="#">Subscrever</a></p>  
+      </div>  
+  
+      <div class="plan best">  
+        <h3>Trimestral</h3>  
+        <p>Mais económico, entrega diária incluída.</p>  
+        <p class="price">€59,99 / 3 meses</p>  
+        <p><a class="btn-more" href="#">Subscrever</a></p>  
+      </div>  
+  
+      <div class="plan">  
+        <h3>Anual</h3>  
+        <p>O melhor plano para verdadeiros fãs.</p>  
+        <p class="price">€159,99 / ano</p>  
+        <p><a class="btn-more" href="#">Subscrever</a></p>  
+      </div>  
+    </div>  
+  </section>  
+  
+  <!-- EVENTOS -->  
+  <section id="eventos">  
+  <div style="background:white; padding:10px; border-radius:20px; border: 3px solidbrown;">  
+    <h2>Eventos & Workshops</h2>  
+  
+    <div class="double-section">  
+      <img src="https://images.ctfassets.net/bwqxsu89rbgk/2a4sYLMBQ26yxteIZesFm6/b209f40382a5d7ac0c9ec6503a01e2ea/Working_as_a_Barista_Everything_You_Need_to_Know.jpg?w=1080&h=607&fl=progressive&q=50&fm=jpg">  
+      <div>  
+        Workshops de barista, degustações de café,    
+        e eventos especiais realizados na loja todos os meses.  
+      </div>  
+      <div>  
+        <p><a class="btn-more" href="#">Saber mais</a></p>  
+      </div>  
+    </div>  
+  </div>  
+  </section> 
+
+</main>
+
+<footer>
+  <div class="footer">
+    <p>📞 +351 966 217 429 | ✉ afonso.s.gomes.98@gmail.com</p>
+    <p>© Grain & Glow — Este projecto foi desenvolvido sem fins lucrativos.</p>
+  </div>
+</footer>
+
+</body>
+</html>
